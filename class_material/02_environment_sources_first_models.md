@@ -98,7 +98,7 @@ A **dev container** is a full development environment packaged as a container. `
 ```json
 {
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
-  "postCreateCommand": "bash setup.sh",
+  "onCreateCommand": "bash setup.sh",
   "customizations": {
     "vscode": {
       "extensions": ["innoverio.vscode-dbt-power-user", "ms-python.python", "..."]
@@ -114,7 +114,7 @@ Everyone gets the same Python, packages and extensions, so *"it works on my mach
 ## What Happens When You Create a Codespace
 
 1. GitHub starts a cloud machine from the **image** (Debian + Python 3.12).
-2. It runs **`setup.sh`**, which:
+2. It runs **`setup.sh`**, before VS Code opens:
    - installs `uv` and runs `uv sync`: dbt-core, the BigQuery and DuckDB adapters, sqlfluff
    - runs `dbt deps`: the packages listed in `packages.yml`
    - runs `create_db.py`: loads `data/*.parquet` into `my_database.duckdb`
@@ -150,7 +150,7 @@ dbt debug
 **Checkpoint:** `dbt debug` ends with **`All checks passed!`**
 
 <!--
-~15 min. Common issues: creating the codespace on dgarhdez/dbt-ie-2026 instead of the fork (they can't push); setup still running when they type dbt (wait for the "Setup done" message in the creation log).
+~15 min. Common issues: creating the codespace on dgarhdez/dbt-ie-2026 instead of the fork (they can't push); `dbt: command not found` means setup.sh failed: Cmd+Shift+P → Codespaces: View Creation Log.
 -->
 
 ---

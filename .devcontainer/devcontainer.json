@@ -7,7 +7,7 @@
   "remoteEnv": {
     "PATH": "${containerWorkspaceFolder}/.venv/bin:/home/vscode/.local/bin:${containerEnv:PATH}"
   },
-  "postCreateCommand": "bash setup.sh",
+  "onCreateCommand": "bash setup.sh",
   "customizations": {
     "vscode": {
       "extensions": [
