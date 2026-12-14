@@ -30,7 +30,9 @@ if ! command -v gcloud > /dev/null; then
       | sudo gpg --dearmor --yes -o /usr/share/keyrings/cloud.google.gpg
     echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" \
       | sudo tee /etc/apt/sources.list.d/google-cloud-sdk.list > /dev/null
-    sudo apt-get update -qq
+    # The Codespaces Python image ships a Yarn apt source with an expired key, which makes
+    # apt-get update fail even though the Google Cloud source updates fine.
+    sudo apt-get update -qq 2>/dev/null || true
     sudo apt-get install -y -qq google-cloud-cli
   else
     echo "Couldn't install it automatically. Install it by hand: https://cloud.google.com/sdk/docs/install" >&2
