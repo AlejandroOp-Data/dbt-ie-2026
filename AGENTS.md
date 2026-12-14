@@ -8,7 +8,7 @@ This is a **teaching repository** for an Analytics Engineering with dbt course (
 
 The repo is in its **day-0 state**: the only dbt asset is `models/sources.yml`. Students build every model, test, macro, seed and snapshot during the course, in their own fork, usually from a GitHub Codespace (`.devcontainer/`).
 
-Students fork **`dgarhdez/dbt-ie-2026`** (git remote `course`), published as a single day-0 commit so its history holds no solutions. `dgarhdez/dbt-ie` (`origin`) keeps the previous year's full project and history.
+This is **`dgarhdez/dbt-ie-2026`**, the repo students fork. It starts from a single day-0 commit so its history holds no solutions; `dgarhdez/dbt-ie` keeps the previous year's full project and history. Everything pushed to `main` reaches students through **Sync fork**: never commit solutions here (instructor answers live in gitignored `documentation/session_*_live_coding.md`).
 
 ## Common Commands
 
