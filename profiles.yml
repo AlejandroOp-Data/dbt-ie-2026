@@ -1,0 +1,32 @@
+# One profile for the whole class. Nobody edits this file:
+# - dev:   your personal dataset, named after your GitHub username.
+#          Codespaces sets GITHUB_USER for you; outside Codespaces, export it yourself.
+# - ci / prod: built by GitHub Actions in your fork (session 13).
+# - local: offline DuckDB copy of the raw data (run `python create_db.py` first).
+#
+# BigQuery dataset names only allow letters, digits and underscores,
+# hence the lower/replace on GitHub usernames.
+
+default:
+  target: local  # switch to dev (and .sqlfluff to bigquery) once the course BigQuery project is live
+  outputs:
+    dev: &bigquery
+      type: bigquery
+      method: oauth
+      project: your-gcp-project-id  # set once by the instructor
+      dataset: "dbt_{{ env_var('GITHUB_USER') | lower | replace('-', '_') }}"
+      location: EU
+      threads: 4
+      job_execution_timeout_seconds: 300
+      maximum_bytes_billed: 10000000000  # 10 GB per query; the course data is < 1 MB
+      priority: interactive
+    ci:
+      <<: *bigquery
+      dataset: "ci_{{ env_var('GITHUB_REPOSITORY_OWNER') | lower | replace('-', '_') }}"
+    prod:
+      <<: *bigquery
+      dataset: "prod_{{ env_var('GITHUB_REPOSITORY_OWNER') | lower | replace('-', '_') }}"
+    local:
+      type: duckdb
+      path: my_database.duckdb
+      schema: main

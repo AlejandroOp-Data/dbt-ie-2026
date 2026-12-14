@@ -1,0 +1,32 @@
+%% How students work in the course: fork -> codespace -> warehouse.
+%% Edit this file, then re-render with: ./render_diagrams.sh dev_environment
+graph LR
+    U[Course repo<br/>dgarhdez/dbt-ie-2026]:::repo
+    F[Your fork<br/>you/dbt-ie-2026]:::repo
+
+    subgraph CS[GitHub Codespace]
+        direction TB
+        DC[devcontainer.json<br/>Python 3.12 · VS Code extensions]:::env
+        SH[setup.sh<br/>uv · packages · gcloud · DuckDB copy]:::env
+        D[dbt Core<br/>+ dbt Power User]:::dbt
+        DC --> SH --> D
+    end
+
+    L[(DuckDB file<br/>target: local)]:::wh
+    subgraph BQ[BigQuery · course project]
+        direction TB
+        RAW[(raw)]:::wh
+        DEV[(dbt_&lt;you&gt;)]:::wh
+    end
+
+    U -- fork --> F
+    F -- create codespace --> DC
+    D -- today --> L
+    D -. next session .-> BQ
+
+    classDef repo fill:#efe9db,stroke:#7a8599,color:#1a1f2e,stroke-width:1px;
+    classDef env  fill:#e8e2d5,stroke:#153360,color:#153360,stroke-width:1.5px;
+    classDef dbt  fill:#153360,stroke:#153360,color:#ffffff,stroke-width:1.5px;
+    classDef wh   fill:#faf7f2,stroke:#c6893d,color:#1a1f2e,stroke-width:2px;
+    style CS fill:#faf7f2,stroke:#153360,color:#153360
+    style BQ fill:#faf7f2,stroke:#c6893d,color:#c6893d,stroke-dasharray: 4 3

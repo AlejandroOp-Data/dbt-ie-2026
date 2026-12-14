@@ -1,0 +1,17 @@
+%% The raw ecommerce tables and how they relate (marketing_campaigns stands alone, so it's left out).
+%% Edit this file, then re-render with: ./render_diagrams.sh raw_erd
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#e8e2d5', 'primaryBorderColor': '#153360', 'primaryTextColor': '#153360', 'lineColor': '#7a8599', 'tertiaryColor': '#faf7f2'}}}%%
+erDiagram
+    customers ||--o{ orders : places
+    customers ||--o{ customer_addresses : has
+    customers ||--o{ website_sessions : browses
+    customers ||--o{ reviews : writes
+    orders ||--|{ order_items : contains
+    orders ||--o| payments : "paid by"
+    orders ||--o| shipping : "shipped by"
+    orders ||--o{ returns : "returned in"
+    products ||--o{ order_items : "sold as"
+    products ||--o{ reviews : "reviewed in"
+    products ||--o{ inventory : "stocked as"
+    categories ||--o{ products : groups
+    suppliers ||--o{ products : supplies

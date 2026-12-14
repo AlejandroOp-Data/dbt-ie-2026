@@ -1,0 +1,17 @@
+%% The DAG students build in their first hands-on session.
+%% Edit this file, then re-render with: ./render_diagrams.sh first_dag
+graph LR
+    SC[raw.customers<br/>source]:::src
+    SO[raw.orders<br/>source]:::src
+    C[stg_customers]:::stg
+    O[stg_orders]:::stg
+    I[int_customer_orders]:::int
+
+    SC -- "source()" --> C
+    SO -- "source()" --> O
+    C -- "ref()" --> I
+    O -- "ref()" --> I
+
+    classDef src fill:#efe9db,stroke:#7a8599,color:#1a1f2e,stroke-width:1px;
+    classDef stg fill:#e8e2d5,stroke:#153360,color:#153360,stroke-width:1.5px;
+    classDef int fill:#153360,stroke:#153360,color:#ffffff,stroke-width:1.5px;

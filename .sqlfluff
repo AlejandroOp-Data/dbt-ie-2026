@@ -1,0 +1,33 @@
+[sqlfluff]
+# duckdb while profiles.yml defaults to the local target; switch to bigquery in the same commit
+dialect = duckdb
+templater = dbt
+runaway_limit = 10
+max_line_length = 80
+
+[sqlfluff:templater:dbt]
+project_dir = .
+profiles_dir = .
+profile = default
+
+[sqlfluff:indentation]
+tab_space_size = 4
+
+[sqlfluff:layout:type:comma]
+spacing_before = touch
+line_position = trailing
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.identifiers]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.types]
+capitalisation_policy = lower
