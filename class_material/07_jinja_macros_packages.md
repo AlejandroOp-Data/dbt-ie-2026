@@ -39,8 +39,8 @@ packages:
     version: 1.1.1
   - package: dbt-labs/codegen
     version: 0.12.1
-  - package: calogica/dbt_expectations
-    version: 0.10.1
+  - package: metaplane/dbt_expectations
+    version: 0.10.10
 ```
 
 Install with: `dbt deps`
