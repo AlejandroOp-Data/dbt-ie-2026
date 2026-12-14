@@ -16,3 +16,5 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+vars:
+  'dbt_date:time_zone': 'Europe/Madrid'  # dbt_expectations' date-based tests need a time zone

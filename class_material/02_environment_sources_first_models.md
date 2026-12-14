@@ -185,7 +185,7 @@ dbt-ie-2026/
 
 ## `dbt_project.yml`: What the Project Is
 
-<style scoped>pre { font-size: 0.64em; }</style>
+<style scoped>pre { font-size: 0.58em; }</style>
 
 ```yaml
 name: 'dbt_ie'
@@ -202,6 +202,9 @@ macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
 target-path: "target"            # where compiled SQL and artifacts go
+
+vars:                            # project-wide variables
+  'dbt_date:time_zone': 'Europe/Madrid'   # time zone for dbt_expectations' date tests
 ```
 
 Every dbt project has exactly one. Later we'll add **folder-level configs** here (materializations, tags).
